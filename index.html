@@ -1,73 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f6">
-  <meta name="description" content="A quick, daily five-letter word guessing game.">
-  <title>Word Grid — Daily Word Game</title>
-  <style>
-    :root{color-scheme:light;--ink:#20231f;--muted:#747970;--line:#dedfd9;--correct:#538d4e;--present:#c9a63b;--absent:#777b75;--key:#e5e6e1;--paper:#f8f8f6}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center}
-    header{width:min(100%,520px);min-height:62px;padding:0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-    header h1{margin:0 0 0 38px;font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;letter-spacing:1px}
-    .icon-button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}.icon-button:hover{background:#eaeae5}
-    main{width:min(100%,500px);flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 12px 22px}.subtitle{margin:0 0 14px;color:var(--muted);font-size:13px}
-    #message{min-height:28px;margin:0 0 8px;font-weight:650;font-size:14px;text-align:center}
-    #board{width:min(100%,330px);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 auto 24px}
-    .tile{width:100%;aspect-ratio:1;border:2px solid #d5d7d1;display:grid;place-items:center;background:#fff;font-size:clamp(22px,7vw,30px);font-weight:750;text-transform:uppercase;user-select:none}
-    .tile.filled{border-color:#888d84;animation:pop 100ms ease-in-out}.tile.correct,.key.correct{background:var(--correct);border-color:var(--correct);color:white}.tile.present,.key.present{background:var(--present);border-color:var(--present);color:white}.tile.absent,.key.absent{background:var(--absent);border-color:var(--absent);color:white}.tile.flip{animation:flip 420ms ease forwards}
-    @keyframes pop{50%{transform:scale(1.06)}}@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg)}55%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
-    #keyboard{width:min(100%,480px);display:grid;gap:7px}.key-row{display:flex;justify-content:center;gap:5px}
-    .key{flex:1;min-width:0;height:52px;padding:0 4px;border:0;border-radius:5px;background:var(--key);color:var(--ink);font:700 14px system-ui,sans-serif;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.key.wide{flex:1.5;font-size:11px}.key:active{filter:brightness(.9)}
-    footer{padding:0 16px 15px;color:var(--muted);font-size:12px;text-align:center}
-    #help{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#20231f77}#help[hidden]{display:none}
-    .dialog{width:min(100%,370px);padding:22px;border-radius:10px;background:var(--paper);box-shadow:0 12px 45px #0003}.dialog h2{margin:0 0 8px;font-family:Georgia,serif}.dialog p{color:#4a4e47;font-size:14px;line-height:1.5}
-    .example{display:flex;gap:5px;margin:12px 0}.example span{width:34px;height:34px;display:grid;place-items:center;color:#fff;font-weight:700}.example .g{background:var(--correct)}.example .y{background:var(--present)}.example .x{background:var(--absent)}
-    #close-help{display:block;margin:18px 0 0 auto;padding:9px 16px;border:0;border-radius:5px;background:var(--ink);color:white;font-weight:650;cursor:pointer}
-    @media(max-height:700px){main{padding-top:12px}.key{height:46px}#board{width:min(100%,300px);gap:5px;margin-bottom:15px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f8f6"><meta name="description" content="A quick, daily five-letter word guessing game."><title>Word Grid — Daily Word Game</title>
+<style>
+:root{color-scheme:light;--ink:#20231f;--muted:#747970;--line:#dedfd9;--correct:#538d4e;--present:#c9a63b;--absent:#777b75;--key:#e5e6e1;--paper:#f8f8f6}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center}header{width:min(100%,520px);min-height:62px;padding:0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}header h1{margin:0 0 0 38px;font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:1px}.icon-button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}.icon-button:hover{background:#eaeae5}main{width:min(100%,500px);flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 12px 22px}.subtitle{margin:0 0 14px;color:var(--muted);font-size:13px}#message{min-height:28px;margin:0 0 8px;font-weight:650;font-size:14px;text-align:center}#board{width:min(100%,330px);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 auto 24px}.tile{width:100%;aspect-ratio:1;border:2px solid #d5d7d1;display:grid;place-items:center;background:#fff;font-size:clamp(22px,7vw,30px);font-weight:750;text-transform:uppercase;user-select:none}.tile.filled{border-color:#888d84;animation:pop 100ms ease-in-out}.tile.correct,.key.correct{background:var(--correct);border-color:var(--correct);color:white}.tile.present,.key.present{background:var(--present);border-color:var(--present);color:white}.tile.absent,.key.absent{background:var(--absent);border-color:var(--absent);color:white}.tile.flip{animation:flip 420ms ease forwards}@keyframes pop{50%{transform:scale(1.06)}}@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg)}55%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}#keyboard{width:min(100%,480px);display:grid;gap:7px}.key-row{display:flex;justify-content:center;gap:5px}.key{flex:1;min-width:0;height:52px;padding:0 4px;border:0;border-radius:5px;background:var(--key);color:var(--ink);font:700 14px system-ui,sans-serif;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.key.wide{flex:1.5;font-size:11px}.key:active{filter:brightness(.9)}footer{padding:0 16px 15px;color:var(--muted);font-size:12px;text-align:center}#help{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#20231f77}#help[hidden]{display:none}.dialog{width:min(100%,370px);padding:22px;border-radius:10px;background:var(--paper);box-shadow:0 12px 45px #0003}.dialog h2{margin:0 0 8px;font-family:Georgia,serif}.dialog p{color:#4a4e47;font-size:14px;line-height:1.5}.example{display:flex;gap:5px;margin:12px 0}.example span{width:34px;height:34px;display:grid;place-items:center;color:#fff;font-weight:700}.example .g{background:var(--correct)}.example .y{background:var(--present)}.example .x{background:var(--absent)}#close-help{display:block;margin:18px 0 0 auto;padding:9px 16px;border:0;border-radius:5px;background:var(--ink);color:white;font-weight:650;cursor:pointer}@media(max-height:700px){main{padding-top:12px}.key{height:46px}#board{width:min(100%,300px);gap:5px;margin-bottom:15px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <header>
-    <button class="icon-button" id="help-button" aria-label="How to play">ⓘ</button>
-    <h1>WORD GRID</h1>
-    <button class="icon-button" id="new-game" aria-label="Restart today's puzzle">↻</button>
-  </header>
-  <main>
-    <p class="subtitle">A fresh five-letter puzzle every day</p>
-    <p id="message" role="status" aria-live="polite"></p>
-    <section id="board" aria-label="Six guesses"></section>
-    <section id="keyboard" aria-label="On-screen keyboard"></section>
-  </main>
-  <footer>One word. Six tries. Come back tomorrow for a new puzzle.</footer>
-  <div id="help" hidden>
-    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
-      <h2 id="help-title">How to play</h2>
-      <p>Guess the hidden five-letter word in six tries. After each guess, the colors show how close you are.</p>
-      <div class="example" aria-label="C is in the word and in the right place; A is in the word but in the wrong place; T is not in the word"><span class="g">C</span><span class="y">A</span><span class="x">T</span></div>
-      <p><strong>Green</strong> means right letter, right place. <strong>Gold</strong> means right letter, wrong place. <strong>Gray</strong> means the letter is not in the word.</p>
-      <button id="close-help">Got it</button>
-    </section>
-  </div>
-  <script>
-    (() => {
-      const answers = ["APPLE","BEACH","BRAVE","BREAD","BRICK","CANDY","CHAIR","CHARM","CLOUD","DANCE","DREAM","EARTH","FLAME","FLORA","FROST","GIANT","GRAPE","GRASS","HEART","HONEY","HOUSE","JUICE","KNIFE","LEMON","LIGHT","MAGIC","MANGO","MARCH","MUSIC","NIGHT","OCEAN","OLIVE","PAINT","PEACE","PEARL","PIANO","PLANT","PRIDE","QUEEN","QUICK","RADIO","RIVER","ROBOT","ROUND","SHEEP","SHINE","SMILE","SNAKE","SPACE","SPOON","STONE","STORM","SUGAR","TABLE","TIGER","TOAST","TRAIN","TRUCK","VIVID","WATER","WHALE","WHEEL","WORLD","WRITE","YOUTH","ZEBRA"];
-      const board=document.querySelector("#board"),keyboard=document.querySelector("#keyboard"),message=document.querySelector("#message"),rows=[],keys=new Map(),timers=[];
-      const dayNumber=Math.floor(Date.now()/86400000),answer=answers[((dayNumber*17)%answers.length+answers.length)%answers.length];
-      let row=0,guess="",finished=false;
-      function later(fn,delay){timers.push(window.setTimeout(fn,delay))}
-      for(let r=0;r<6;r++){const cells=[];for(let c=0;c<5;c++){const cell=document.createElement("div");cell.className="tile";cell.setAttribute("aria-hidden","true");board.append(cell);cells.push(cell)}rows.push(cells)}
-      ["QWERTYUIOP","ASDFGHJKL","ENTERZXCVBNM⌫"].forEach(letters=>{const line=document.createElement("div");line.className="key-row";for(const letter of letters){const key=document.createElement("button");key.type="button";key.className="key";key.textContent=letter==="⌫"?"⌫":letter;key.setAttribute("aria-label",letter==="⌫"?"Backspace":letter==="ENTER"?"Enter guess":letter);if(letter==="ENTER"||letter==="⌫")key.classList.add("wide");key.addEventListener("click",()=>press(letter));line.append(key);if(letter.length===1)keys.set(letter,key)}keyboard.append(line)});
-      function press(letter){if(finished)return;if(letter==="ENTER")return submit();if(letter==="⌫"||letter==="BACKSPACE"){guess=guess.slice(0,-1);paintGuess();return}if(/^[A-Z]$/.test(letter)&&guess.length<5){guess+=letter;paintGuess()}}
-      function paintGuess(){rows[row].forEach((cell,index)=>{cell.textContent=guess[index]||"";cell.classList.toggle("filled",Boolean(guess[index]))});message.textContent=""}
-      function submit(){if(guess.length!==5)return showMessage("Need five letters.");const counts={};for(const letter of answer)counts[letter]=(counts[letter]||0)+1;const result=Array(5).fill("absent");for(let i=0;i<5;i++)if(guess[i]===answer[i]){result[i]="correct";counts[guess[i]]--}for(let i=0;i<5;i++)if(result[i]!=="correct"&&counts[guess[i]]>0){result[i]="present";counts[guess[i]]--}const submitted=guess;finished=true;rows[row].forEach((cell,i)=>later(()=>{cell.classList.remove("filled");cell.classList.add("flip",result[i])},i*120));submitted.split("").forEach((letter,i)=>later(()=>setKeyState(letter,result[i]),i*120+220));const won=submitted===answer;later(()=>{if(won)showMessage("Brilliant! You got it.");else if(row===5)showMessage(`The word was ${answer}.`);else{row++;guess="";finished=false}},900)}
-      function setKeyState(letter,state){const key=keys.get(letter);if(!key)return;const rank={absent:1,present:2,correct:3},previous=[...key.classList].find(name=>rank[name]);if(!previous||rank[state]>rank[previous]){key.classList.remove("absent","present","correct");key.classList.add(state)}}
-      function showMessage(text){message.textContent=text}
-      function restart(){timers.forEach(window.clearTimeout);timers.length=0;row=0;guess="";finished=false;message.textContent="";rows.flat().forEach(cell=>{cell.className="tile";cell.textContent=""});keys.forEach(key=>{key.classList.remove("absent","present","correct")})}
-      document.addEventListener("keydown",event=>{if(event.ctrlKey||event.metaKey||event.altKey)return;const letter=event.key.toUpperCase();if(event.key==="Enter")press("ENTER");else if(event.key==="Backspace")press("BACKSPACE");else if(/^[A-Z]$/.test(letter))press(letter)});
-      document.querySelector("#new-game").addEventListener("click",restart);const help=document.querySelector("#help");document.querySelector("#help-button").addEventListener("click",()=>{help.hidden=false});document.querySelector("#close-help").addEventListener("click",()=>{help.hidden=true});help.addEventListener("click",event=>{if(event.target===help)help.hidden=true});
-    })();
-  </script>
+<header><button class="icon-button" id="help-button" aria-label="How to play">ⓘ</button><h1>WORD GRID</h1><button class="icon-button" id="new-game" aria-label="Restart today's puzzle">↻</button></header>
+<main><p class="subtitle">A fresh five-letter puzzle every day</p><p id="message" role="status" aria-live="polite"></p><section id="board" aria-label="Six guesses"></section><section id="keyboard" aria-label="On-screen keyboard"></section></main>
+<footer>One word. Six tries. Come back tomorrow for a new puzzle.</footer>
+<div id="help" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="help-title"><h2 id="help-title">How to play</h2><p>Guess the hidden five-letter word in six tries. After each guess, the colors show how close you are.</p><div class="example" aria-label="C is in the word and in the right place; A is in the word but in the wrong place; T is not in the word"><span class="g">C</span><span class="y">A</span><span class="x">T</span></div><p><strong>Green</strong> means right letter, right place. <strong>Gold</strong> means right letter, wrong place. <strong>Gray</strong> means the letter is not in the word.</p><button id="close-help">Got it</button></section></div>
+<script>
+(()=>{
+const answers=["APPLE","BEACH","BRAVE","BREAD","BRICK","CANDY","CHAIR","CHARM","CLOUD","DANCE","DREAM","EARTH","FLAME","FLORA","FROST","GIANT","GRAPE","GRASS","HEART","HONEY","HOUSE","JUICE","KNIFE","LEMON","LIGHT","MAGIC","MANGO","MARCH","MUSIC","NIGHT","OCEAN","OLIVE","PAINT","PEACE","PEARL","PIANO","PLANT","PRIDE","QUEEN","QUICK","RADIO","RIVER","ROBOT","ROUND","SHEEP","SHINE","SMILE","SNAKE","SPACE","SPOON","STONE","STORM","SUGAR","TABLE","TIGER","TOAST","TRAIN","TRUCK","VIVID","WATER","WHALE","WHEEL","WORLD","WRITE","YOUTH","ZEBRA"];
+const board=document.querySelector("#board"),keyboard=document.querySelector("#keyboard"),message=document.querySelector("#message"),rows=[],keys=new Map(),timers=[];
+const day=Math.floor(Date.now()/86400000),answer=answers[((day*17)%answers.length+answers.length)%answers.length];let row=0,guess="",finished=false;
+const later=(fn,delay)=>timers.push(setTimeout(fn,delay));
+for(let r=0;r<6;r++){const cells=[];for(let c=0;c<5;c++){const cell=document.createElement("div");cell.className="tile";cell.setAttribute("aria-hidden","true");board.append(cell);cells.push(cell)}rows.push(cells)}
+const layout=[["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["ENTER","Z","X","C","V","B","N","M","BACKSPACE"]];
+layout.forEach(letters=>{const line=document.createElement("div");line.className="key-row";letters.forEach(letter=>{const key=document.createElement("button");key.type="button";key.className="key";key.textContent=letter==="BACKSPACE"?"⌫":letter;key.setAttribute("aria-label",letter==="BACKSPACE"?"Backspace":letter==="ENTER"?"Enter guess":letter);if(letter.length>1)key.classList.add("wide");key.addEventListener("click",()=>press(letter));line.append(key);if(letter.length===1)keys.set(letter,key)});keyboard.append(line)});
+function press(letter){if(finished)return;if(letter==="ENTER")return submit();if(letter==="BACKSPACE"){guess=guess.slice(0,-1);paint();return}if(/^[A-Z]$/.test(letter)&&guess.length<5){guess+=letter;paint()}}
+function paint(){rows[row].forEach((cell,i)=>{cell.textContent=guess[i]||"";cell.classList.toggle("filled",Boolean(guess[i]))});message.textContent=""}
+function submit(){if(guess.length!==5){message.textContent="Need five letters.";return}const counts={};for(const ch of answer)counts[ch]=(counts[ch]||0)+1;const result=Array(5).fill("absent");for(let i=0;i<5;i++)if(guess[i]===answer[i]){result[i]="correct";counts[guess[i]]--}for(let i=0;i<5;i++)if(result[i]!=="correct"&&counts[guess[i]]>0){result[i]="present";counts[guess[i]]--}const submitted=guess;finished=true;rows[row].forEach((cell,i)=>later(()=>{cell.classList.remove("filled");cell.classList.add("flip",result[i])},i*120));submitted.split("").forEach((ch,i)=>later(()=>setKeyState(ch,result[i]),i*120+220));const won=submitted===answer;later(()=>{if(won)message.textContent="Brilliant! You got it.";else if(row===5)message.textContent=`The word was ${answer}.`;else{row++;guess="";finished=false}},900)}
+function setKeyState(ch,state){const key=keys.get(ch),rank={absent:1,present:2,correct:3},previous=key&&[...key.classList].find(name=>rank[name]);if(key&&(!previous||rank[state]>rank[previous])){key.classList.remove("absent","present","correct");key.classList.add(state)}}
+function restart(){timers.forEach(clearTimeout);timers.length=0;row=0;guess="";finished=false;message.textContent="";rows.flat().forEach(cell=>{cell.className="tile";cell.textContent=""});keys.forEach(key=>key.classList.remove("absent","present","correct"))}
+document.addEventListener("keydown",event=>{if(event.ctrlKey||event.metaKey||event.altKey)return;if(event.key==="Enter")press("ENTER");else if(event.key==="Backspace")press("BACKSPACE");else if(/^[a-zA-Z]$/.test(event.key))press(event.key.toUpperCase())});document.querySelector("#new-game").addEventListener("click",restart);const help=document.querySelector("#help");document.querySelector("#help-button").addEventListener("click",()=>help.hidden=false);document.querySelector("#close-help").addEventListener("click",()=>help.hidden=true);help.addEventListener("click",event=>{if(event.target===help)help.hidden=true});
+})();
+</script>
 </body>
 </html>
